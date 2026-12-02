@@ -42,9 +42,12 @@ export function ProjectCard({ project, locale, labels, featured = false, delay =
               <StatusLabel status={project.status} label={labels.statuses[project.status]} className="text-dust" />
             </p>
             <h3 className="font-display text-[clamp(20px,2.4vw,27px)] font-semibold tracking-tight">
-              {/* Link "estirado": toda la tarjeta es clicable, pero hay un solo enlace para teclado y lectores de pantalla. */}
+              {/* Link "estirado": toda la tarjeta es clicable, pero hay un solo enlace para teclado y lectores de pantalla.
+                  `prefetch` trae el caso completo antes del clic, no sólo el esqueleto de la ruta. El caso es
+                  estático, así que sale del caché y no invoca al servidor (ver `instant` en app/[lang]/projects/[slug]/page.tsx). */}
               <Link
                 href={`/${locale}/projects/${project.slug}`}
+                prefetch
                 className="outline-none after:absolute after:inset-0 after:content-['']"
               >
                 {copy.title}
