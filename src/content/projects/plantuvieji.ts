@@ -9,17 +9,23 @@ import type { Project } from "./types";
  * "Plantuvieji" es el nombre interno del repo, no el del producto, que no tiene nombre oficial: lo que se
  * publica (título y slug) describe lo que hace. El archivo, la exportación y la carpeta de capturas quedan
  * con el nombre interno. El slug viejo estuvo publicado: redirige al nuevo desde next.config.ts.
+ *
+ * Desde el 2026-12-02 el título describe el sistema por lo que hace la IA: extraer datos de documentos no
+ * estructurados. No se lo llama RAG porque no hay paso de recuperación (ni embeddings ni búsqueda): el
+ * modelo recibe el texto completo del documento y la plantilla de campos. El slug sigue siendo el del caso
+ * de uso, para no romper los links ya compartidos ni encadenar otra redirección.
  */
 export const plantuvieji: Project = {
   slug: "licitaciones-de-compras",
-  updatedAt: "2026-10-27",
+  updatedAt: "2026-12-02",
   year: 2026,
   context: "mecantronic",
   status: "inProgress",
   stack: ["FastAPI", "PostgreSQL", "Celery", "React", "TypeScript", "Claude API"],
   links: {},
   // Capturas del entorno local. Son datos de prueba, pero los emails y algunos nombres son reales (casillas
-  // del equipo y el usuario logueado): van difuminados, a pedido de Guido.
+  // del equipo y el usuario logueado): van difuminados, a pedido de Guido. El nombre interno, arriba de la
+  // barra lateral, también (2026-12-02).
   shots: [
     {
       src: "/projects/plantuvieji/licitaciones.webp",
@@ -64,12 +70,12 @@ export const plantuvieji: Project = {
   ],
   copy: {
     es: {
-      title: "Licitaciones de compras con IA",
+      title: "Extracción de datos con IA de documentos no estructurados",
       summary:
-        "Módulo de compras con IA: pide cotizaciones a proveedores por email, lee los presupuestos que mandan, arma la comparativa y deja elegir al ganador, siempre con aprobación humana. Me sumé al equipo en octubre de 2026.",
-      role: "Desarrollo full stack dentro del equipo: seguridad del servicio de IA, reglas de envío de comunicaciones, fechas y zonas horarias, e interfaz de la licitación.",
+        "Extrae con IA los datos de documentos sin formato fijo: los presupuestos que los proveedores mandan en PDF, en Excel o en el cuerpo de un email. Sobre esa extracción, un módulo de compras pide las cotizaciones, arma la comparativa y deja elegir al ganador, siempre con aprobación humana. Me sumé al equipo en octubre de 2026.",
+      role: "Desarrollo full stack dentro del equipo: seguridad del servicio de extracción con IA, reglas de envío de comunicaciones, fechas y zonas horarias, e interfaz de la licitación.",
       problem: [
-        "Una licitación de compras se maneja con muchos emails: invitar a los proveedores, recordarles, recibir sus presupuestos en PDF, Excel o el cuerpo del mensaje, y compararlos. El sistema automatiza ese circuito y usa IA para leer los presupuestos, pero cada envío y cada elección pasan por una persona.",
+        "Una licitación de compras se maneja con muchos emails: invitar a los proveedores, recordarles, recibir sus presupuestos en PDF, Excel o el cuerpo del mensaje, cada uno con su formato, y compararlos. El sistema automatiza ese circuito y usa IA para extraer los datos de esos documentos, pero cada envío y cada elección pasan por una persona.",
         "El proyecto está en su etapa de demo, camino a producción. El objetivo de la etapa es que la demo corra de punta a punta sin mostrar un dato falso ni mandarle a un proveedor un email que no corresponde.",
       ],
       decisions: [
@@ -84,12 +90,12 @@ export const plantuvieji: Project = {
       ],
     },
     en: {
-      title: "AI-assisted purchase tenders",
+      title: "AI data extraction from unstructured documents",
       summary:
-        "An AI-powered purchasing module: it requests quotes from suppliers by email, reads the quotes they send back, builds the comparison and lets a person pick the winner, always with human approval. I joined the team in October 2026.",
-      role: "Full stack development within the team: securing the AI service, rules for sending communications, dates and time zones, and the tender interface.",
+        "Uses AI to extract data from documents with no fixed format: the quotes suppliers send as PDFs, spreadsheets or in the body of an email. On top of that extraction, a purchasing module requests the quotes, builds the comparison and lets a person pick the winner, always with human approval. I joined the team in October 2026.",
+      role: "Full stack development within the team: securing the AI extraction service, rules for sending communications, dates and time zones, and the tender interface.",
       problem: [
-        "A purchasing tender runs on a lot of email: inviting suppliers, sending reminders, receiving their quotes as PDFs, spreadsheets or in the message body, and comparing them. The system automates that cycle and uses AI to read the quotes, but every message and every choice goes through a person.",
+        "A purchasing tender runs on a lot of email: inviting suppliers, sending reminders, receiving their quotes as PDFs, spreadsheets or in the message body, each in its own format, and comparing them. The system automates that cycle and uses AI to extract the data from those documents, but every message and every choice goes through a person.",
         "The project is in its demo stage, on the way to production. The stage's goal is for the demo to run end to end without showing false data or sending a supplier an email that no longer applies.",
       ],
       decisions: [
