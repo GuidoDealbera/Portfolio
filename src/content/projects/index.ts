@@ -2,10 +2,10 @@ import { durrieu } from "./durrieu";
 import { esconecta } from "./esconecta";
 import { faroDeLosTriangulos } from "./faro-de-los-triangulos";
 import { grupoOesteSeguros } from "./grupo-oeste-seguros";
-import { mecanicaDealbera } from "./mecanica-dealbera";
 import { planMiCasa } from "./plan-mi-casa";
 import { plantuvieji } from "./plantuvieji";
 import { portfolio } from "./portfolio";
+import { tallerpro } from "./tallerpro";
 import { temploDeLasAsintotas } from "./templo-de-las-asintotas";
 import type { Project } from "./types";
 
@@ -16,7 +16,8 @@ import type { Project } from "./types";
  */
 export const projects: readonly Project[] = [
   durrieu,
-  mecanicaDealbera,
+  // Era Mecánica Dealbera (freelance); desde el 2026-12-02 es TallerPro, producto propio.
+  tallerpro,
   temploDeLasAsintotas,
   planMiCasa,
   esconecta,

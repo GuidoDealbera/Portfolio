@@ -4,10 +4,21 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   // Corre antes que el proxy: sin esto, el proxy vería un slug que no existe y respondería 404.
-  // El slug viejo sólo se publicó en es y en en. Son dos reglas porque, en Vercel, un `:path*` vacío deja
-  // una barra final en el destino y suma un segundo salto; `:path+` cubre la imagen para compartir.
+  // Los slugs viejos sólo se publicaron en es y en en. Son dos reglas por slug porque, en Vercel, un `:path*`
+  // vacío deja una barra final en el destino y suma un segundo salto; `:path+` cubre la imagen para compartir.
   async redirects() {
     return [
+      // Mecánica Dealbera pasó a llamarse TallerPro (2026-12-02).
+      {
+        source: "/:lang(es|en)/projects/mecanica-dealbera",
+        destination: "/:lang/projects/tallerpro",
+        permanent: true,
+      },
+      {
+        source: "/:lang(es|en)/projects/mecanica-dealbera/:path+",
+        destination: "/:lang/projects/tallerpro/:path+",
+        permanent: true,
+      },
       {
         source: "/:lang(es|en)/projects/plantuvieji",
         destination: "/:lang/projects/licitaciones-de-compras",

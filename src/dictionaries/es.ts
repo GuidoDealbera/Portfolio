@@ -135,7 +135,7 @@ export const es = {
         id: "freelance",
         when: "may. 2023 — actualidad",
         title: "Desarrollador freelance",
-        body: "Proyectos a medida: la landing de Grupo Oeste Seguros (2024) y, hoy, Mecánica Dealbera, una aplicación de escritorio para la gestión de un taller mecánico.",
+        body: "Proyectos a medida: la landing de Grupo Oeste Seguros (2024) y la aplicación de escritorio para el taller mecánico de un familiar, que hoy es TallerPro, un producto propio.",
       },
       {
         id: "bootcamp",

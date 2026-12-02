@@ -121,7 +121,7 @@ export const en: Dictionary = {
         id: "freelance",
         when: "May 2023 — present",
         title: "Freelance developer",
-        body: "Custom projects: the Grupo Oeste Seguros landing page (2024) and, currently, Mecánica Dealbera, a desktop app to run a car repair shop.",
+        body: "Custom projects: the Grupo Oeste Seguros landing page (2024) and the desktop app for a relative's car repair shop, which has since become TallerPro, a product of my own.",
       },
       {
         id: "bootcamp",
