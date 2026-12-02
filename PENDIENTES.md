@@ -92,7 +92,7 @@ Fase de textos (plan, Fase 2), hecha el 2026-10-21:
 - [x] **Caso "Este portfolio"** (`src/content/projects/portfolio.ts`): se queda, con cuatro capturas del sitio (2026-10-22)
 - [x] **Pasar los casos desde el inventario** (2026-10-21; falta tu revisión de los textos), en este orden (con siete, la primera tarjeta ocupa el ancho completo):
   1. `durrieu`: Mecantronic · En producción, piloto
-  2. `mecanica-dealbera`: Freelance · En desarrollo · repo público
+  2. `mecanica-dealbera`: Freelance · En desarrollo · repo público (desde el 2026-12-02 es `tallerpro`, personal, con repo privado)
   3. `templo-de-las-asintotas`: Personal · Prueba de concepto · sin enlace "Ver online" (solo vos creás salas), con capturas o video
   4. `plan-mi-casa`: Mecantronic · Plan Mi Casa en producción, más Tu Casa en Cuotas (prueba de concepto) en el mismo caso
   5. `esconecta`: Mecantronic · En producción
@@ -113,15 +113,37 @@ Fase de textos (plan, Fase 2), hecha el 2026-10-21:
 - [x] **Capturas del Faro** (2026-11-11): las mismas cinco pantallas que el Templo (entrada, sala de espera, partida en curso, tablero y detalle de un grupo), sacadas con Playwright de una partida de demo en modo local, con cuatro grupos de nombres de demo y el reloj adelantado para que el tablero muestre tiempos y avisos reales. El QR y los enlaces van difuminados, como en el Templo. Los PNG originales están en `~/Proyectos/capturas-portfolio/faro-*.png`
 - [x] **El Faro está publicado** (lo confirmaste el 2026-11-11): https://escape-coseno-room.vercel.app. El caso ya lo dice, y sigue sin enlace "Ver online", como el Templo, porque sólo el docente crea salas
 - [ ] **Cuando el Faro se use en clase:** actualizar `status`, el resultado y `updatedAt`
+- [x] **Nombres de Tu Casa en Cuotas y Plantuvieji** (2026-12-02, a tu pedido):
+  - **Tu Casa en Cuotas ya no se nombra.** El caso pasa a "Plan Mi Casa y sistemas ERP embebidos en la infraestructura del cliente" / "Plan Mi Casa and ERP systems deployed on client infrastructure". En el texto, el template se llama "template ERP", y deja de decir SaaS: según la documentación del backend del template, cada cliente recibe su propio clon, su base y su infraestructura (no es multi-tenant). Las leyendas dicen "Template ERP · Portal / Panel". En el inicio del portal se difumina el nombre que aparecía al lado del número de suscripción; las otras cuatro capturas no lo muestran.
+  - **Plantuvieji:** el título pasa a "Extracción de datos con IA de documentos no estructurados" / "AI data extraction from unstructured documents". No dice "RAG" (tu elección): el sistema no tiene paso de recuperación, porque el modelo recibe el documento entero y la plantilla de campos. El slug sigue siendo `licitaciones-de-compras`, para no romper links ni encadenar redirecciones. En las cuatro capturas se difumina "PLANTUVIEJI" arriba de la barra lateral.
+  - **CV:** en `~/Proyectos/CV/fuente/datos.mjs`, el ítem pasa a "Template ERP de planes de financiación" (id `template-erp`). Se regeneraron los seis PDF base, que pasan `verificar`, y se copiaron los dos generales a `public/`. Los CV a medida de `full-stack-con-foto/` y `municipalidad-villa-maria/` todavía dicen "Tu Casa en Cuotas" y no se tocaron.
+- [x] **Mecánica Dealbera ahora es TallerPro** (2026-12-02, a tu pedido):
+  - **Caso:** `src/content/projects/tallerpro.ts`, con slug `tallerpro`. Pasa a **Proyecto personal**, porque es un producto propio, y sigue **En desarrollo**: la primera versión con el nombre nuevo, que suma las licencias, todavía no salió, y ningún taller lo usa. Se reescribieron los textos con el README, PRODUCT.md, el CHANGELOG y la documentación de licencias del repo. Como el repo pasó a privado, ya no enlaza el código: el botón "Ver online" lleva a la página de descarga, https://tallerpro-ar.pages.dev/.
+  - **Redirección:** `/es|en/projects/mecanica-dealbera`, y su imagen para compartir, redirigen con 308 a `tallerpro` desde `next.config.ts`.
+  - **Capturas nuevas (8):** del programa en la rama `develop`, con un taller de demo llamado "TallerPro", en tema claro y con datos inventados: inicio con el logo (portada), recordatorios, vehículos, clientes, ficha, trabajos y titular, historial, y al final la página de descarga. Esa página se muestra tal como está publicada, aunque su captura de ejemplo diga "Taller El Pistón" (tu criterio). Los PNG originales están en `~/Proyectos/capturas-portfolio/tallerpro-*.png`; las 7 capturas viejas se borraron. El repo de TallerPro no se tocó.
+  - **Recorrido:** el ítem freelance ya no nombra "Mecánica Dealbera". Dice que la aplicación para el taller de un familiar hoy es TallerPro, un producto propio.
+  - **CV:** el ítem pasa a "TallerPro" (id `tallerpro`), con el contexto "aplicación de escritorio para talleres mecánicos; producto propio, nacido para el taller de un familiar". Sigue bajo "Independiente". Se regeneraron los seis PDF, que pasan `verificar`, y se copiaron los generales a `public/`. Los CV a medida de `full-stack-con-foto/` y `municipalidad-villa-maria/` siguen diciendo "Mecánica Dealbera".
+- [ ] **Cuando salga la primera versión de TallerPro:** si arranca el piloto en un taller, actualizar `status`, el resultado y `updatedAt` en `tallerpro.ts`. Si cambia la captura de ejemplo de la página de descarga, volver a sacar `pagina-de-descarga.webp`
+- [x] **Aviso "1 Insight" de Next en los casos** (2026-12-02, lo viste en TallerPro, pero salía en todos):
+  - **Qué decía:** la página del caso lee la URL fuera de un `<Suspense>`. Con la precarga parcial (`partialPrefetching`) eso impide una navegación instantánea.
+  - **Por qué no se usó `<Suspense>`:** es el arreglo que sugiere Next y se probó, pero el HTML estático pasaba a traer el caso oculto hasta que corre el JavaScript. Sin JS el caso no se veía.
+  - **Qué se hizo:** la página quedó marcada como `instant = false`, y los enlaces a casos (las tarjetas y "Siguiente caso") llevan `prefetch`. El caso se precarga desde el caché estático mientras está a la vista, sin invocar al servidor.
+  - **Cómo quedó, medido con `next start`, sumando 300 ms de demora a cada pedido:** el clic de la home a un caso pasa de 869 ms, lo que tarda el sitio publicado, a 138 ms, sin pedidos a la red. El HTML de cada caso sigue igual que antes. El 404 y las redirecciones no cambiaron. El aviso ya no aparece en ningún caso, en los dos idiomas.
 - [ ] Capturas de ESConecta (hoy usa la portada generada). Sin apuro: las mandás cuando las tengas (2026-10-27)
 - [x] **Capturas de los portales del suscriptor** de Plan Mi Casa y de Tu Casa en Cuotas (2026-10-23), con usuarios de demo. El portal de Plan Mi Casa pasa a ser la portada del caso; las del panel llevan "Panel" en la leyenda
 - [x] Qué hacer con `public/legacy/`: se reutiliza la captura de Grupo Oeste Seguros si sigue siendo representativa; el resto se borra. Carpeta borrada antes del lanzamiento. La captura de 2024 quedó fuera del repo, en `~/Proyectos/capturas-portfolio/grupo-oeste-seguros-2024.png`, esperando tu confirmación; lo demás se recupera del historial (`git show 342e2e9:public/legacy/<ruta>`)
-- [ ] `global-not-found` es una opción **experimental** de Next. Está fijada en 16.4.2; si se actualiza Next, revisar que el 404 siga funcionando
+- [ ] `global-not-found` es una opción **experimental** de Next. Está fijada en 16.4.6 (con esa versión, las dos 404 se verificaron el 2026-12-02); si se actualiza Next, revisar que el 404 siga funcionando
 - [x] **Next 16.4.0 → 16.4.2 por seguridad** (2026-10-22). `npm audit` marcaba en producción:
   - dos ejecuciones remotas de código, críticas (GHSA-2464-fhr4-w9xw y GHSA-673q-mjm6-r5xr);
   - una denegación de servicio con Server Actions (GHSA-p3m5-59mp-jv5r), que el formulario usa.
 
   Con 16.4.2: 0 alertas en las dependencias del sitio. Verificados el build, las dos 404, el formulario y la galería
+- [x] **Next 16.4.2 → 16.4.6 y Zod 4.6.5 → 4.6.7 por seguridad** (2026-12-02). `npm audit` marcaba:
+  - en Next, siete alertas moderadas, sobre todo de `use cache` y Cache Components (por ejemplo, GHSA-vvgp-ww4w-46vf y GHSA-mfr8-8qww-v76h); afectaban hasta la 16.4.4;
+  - en Zod, una alerta alta: puede agotar la memoria al validar colecciones grandes (GHSA-mrhx-c7xc-m3w5); Zod valida el formulario de contacto;
+  - en las herramientas de desarrollo, cross-spawn (crítica, sólo en Windows) y minimatch, a través de typescript-eslint. Lo arregló `npm audit fix` dentro de los rangos.
+
+  Quedó en 16.4.6 y no en 16.5.0: es el último parche de la línea 16.4, y la 16.5.0 es una versión menor que salió el mismo día. `eslint-config-next` acompaña a Next. Resultado: 0 alertas, en producción y en desarrollo. Se verificaron tipos, lint y build limpio; con `next start`, rutas, redirección vieja, imágenes para compartir, sitemap, PDF y las dos 404 (iguales a producción); la galería y el visor; y el formulario, con validación en vivo y envío por la Server Action sin API key (se imprime, no se manda). Con la 16.4.2, `next build` y `next dev` cortaban con un aviso de versión vulnerable; ya no aparece
 
 ## 5. Formulario de contacto
 

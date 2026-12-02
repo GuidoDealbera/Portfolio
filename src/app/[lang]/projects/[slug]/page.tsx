@@ -56,6 +56,21 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/projects/[
 
 const sectionHeading = "font-display text-2xl font-semibold tracking-tight";
 
+/**
+ * La navegación a un caso puede esperar a que llegue el caso: no se valida como instantánea.
+ *
+ * Con `partialPrefetching`, un `<Link>` precarga el "App Shell" de la ruta, que es uno solo para todos los casos,
+ * y todo lo de esta página depende del slug. Por eso `next dev` avisaba que leer `params` fuera de `<Suspense>`
+ * impide una navegación instantánea (visto el 2026-12-02, con Next 16.4.6). Se probó envolver la página en
+ * `<Suspense>`: el HTML estático pasaba a traer un `<main>` vacío y el caso en un bloque oculto que recién se
+ * muestra con JavaScript. Sin JS el caso no se veía, y eso rompe la regla del sitio. Así, cada caso se sigue
+ * prerenderizando entero.
+ *
+ * Para que la espera no se note, los enlaces a casos llevan `prefetch`: traen el caso completo antes del clic,
+ * desde el caché estático.
+ */
+export const instant = false;
+
 export default async function ProjectPage({ params }: PageProps<"/[lang]/projects/[slug]">) {
   const { slug } = await params;
   const [dict, locale] = await Promise.all([getDictionary(), getLocale()]);
@@ -229,8 +244,10 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
           </Reveal>
           {next !== project && (
             <Reveal delay={0.1} y={16}>
+              {/* `prefetch` trae el caso completo antes del clic; ver el comentario de `instant`. */}
               <Link
                 href={`/${locale}/projects/${next.slug}`}
+                prefetch
                 className="group inline-flex flex-col gap-1 text-right"
               >
                 <span className="text-xs font-bold tracking-[0.16em] text-dust uppercase">{labels.next}</span>
