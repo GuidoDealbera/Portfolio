@@ -116,12 +116,18 @@ Fase de textos (plan, Fase 2), hecha el 2026-10-21:
 - [ ] Capturas de ESConecta (hoy usa la portada generada). Sin apuro: las mandás cuando las tengas (2026-10-27)
 - [x] **Capturas de los portales del suscriptor** de Plan Mi Casa y de Tu Casa en Cuotas (2026-10-23), con usuarios de demo. El portal de Plan Mi Casa pasa a ser la portada del caso; las del panel llevan "Panel" en la leyenda
 - [x] Qué hacer con `public/legacy/`: se reutiliza la captura de Grupo Oeste Seguros si sigue siendo representativa; el resto se borra. Carpeta borrada antes del lanzamiento. La captura de 2024 quedó fuera del repo, en `~/Proyectos/capturas-portfolio/grupo-oeste-seguros-2024.png`, esperando tu confirmación; lo demás se recupera del historial (`git show 342e2e9:public/legacy/<ruta>`)
-- [ ] `global-not-found` es una opción **experimental** de Next. Está fijada en 16.4.2; si se actualiza Next, revisar que el 404 siga funcionando
+- [ ] `global-not-found` es una opción **experimental** de Next. Está fijada en 16.4.6 (con esa versión, las dos 404 se verificaron el 2026-12-02); si se actualiza Next, revisar que el 404 siga funcionando
 - [x] **Next 16.4.0 → 16.4.2 por seguridad** (2026-10-22). `npm audit` marcaba en producción:
   - dos ejecuciones remotas de código, críticas (GHSA-2464-fhr4-w9xw y GHSA-673q-mjm6-r5xr);
   - una denegación de servicio con Server Actions (GHSA-p3m5-59mp-jv5r), que el formulario usa.
 
   Con 16.4.2: 0 alertas en las dependencias del sitio. Verificados el build, las dos 404, el formulario y la galería
+- [x] **Next 16.4.2 → 16.4.6 y Zod 4.6.5 → 4.6.7 por seguridad** (2026-12-02). `npm audit` marcaba:
+  - en Next, siete alertas moderadas, sobre todo de `use cache` y Cache Components (por ejemplo, GHSA-vvgp-ww4w-46vf y GHSA-mfr8-8qww-v76h); afectaban hasta la 16.4.4;
+  - en Zod, una alerta alta: puede agotar la memoria al validar colecciones grandes (GHSA-mrhx-c7xc-m3w5); Zod valida el formulario de contacto;
+  - en las herramientas de desarrollo, cross-spawn (crítica, sólo en Windows) y minimatch, a través de typescript-eslint. Lo arregló `npm audit fix` dentro de los rangos.
+
+  Quedó en 16.4.6 y no en 16.5.0: es el último parche de la línea 16.4, y la 16.5.0 es una versión menor que salió el mismo día. `eslint-config-next` acompaña a Next. Resultado: 0 alertas, en producción y en desarrollo. Se verificaron tipos, lint y build limpio; con `next start`, rutas, redirección vieja, imágenes para compartir, sitemap, PDF y las dos 404 (iguales a producción); la galería y el visor; y el formulario, con validación en vivo y envío por la Server Action sin API key (se imprime, no se manda). Con la 16.4.2, `next build` y `next dev` cortaban con un aviso de versión vulnerable; ya no aparece
 
 ## 5. Formulario de contacto
 
