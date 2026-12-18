@@ -81,6 +81,10 @@ Fase de textos (plan, Fase 2), hecha el 2026-10-21:
 - [x] **Lugar para la foto**: `site.photo`. Al principio se probó en "Sobre mí"; desde el 2026-10-26 la foto está cargada y va en el hero
 - [x] **CV por idioma**: `site.cv.es` y `site.cv.en`; `/en` descarga `cv-guido-dealbera-en.pdf`
 - [x] Meta description con el stack actual
+- [x] **Te recibiste de Profesor en Matemática** (16/12/2026; cargado el 2026-12-18). Como pediste, el título va con "en", en singular y sin "Universitario", y la carrera es "Profesorado en Matemática":
+  - **Sitio:** el dato del hero pasa a "Profesor en Matemática" (en inglés sigue "Mathematics teaching degree"). El título de "Sobre mí" ahora es "Desarrollador fullstack y profesor en matemática." ("Fullstack developer and maths teacher."). El párrafo y el tramo del recorrido dicen que te recibiste en diciembre de 2026. En `site.ts`, `career.degree.expected` pasa a `graduated: "2026-12-16"`, y `updatedAt` de la home queda en 2026-12-18.
+  - **CV:** en `datos.mjs`, el título de educación es "Profesor en Matemática", sin "(egreso previsto)", y los perfiles dicen que ya te recibiste. Los seis PDF pasan `verificar` y los dos generales están copiados a `public/`. También se reimprimieron los tres CV con foto: atención al público, full stack y Municipalidad.
+- [ ] **Mecantronic sigue como empleo actual en el sitio.** Te fuiste en 10/2026 y los CV ya lo dicen, pero el recorrido muestra "abr. 2025 — actualidad" y "Sobre mí", "desde abril de 2025 desarrollo en Mecantronic", en los dos idiomas. Hay que definir qué decir y corregirlo
 
 ## 4. Casos de estudio
 

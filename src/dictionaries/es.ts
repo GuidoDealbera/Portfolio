@@ -50,7 +50,7 @@ export const es = {
     remote: (timezone: string) => `Remoto · ${timezone}`,
     // Igual que en el CV: A2, sin inflarlo (antes B1; corregido por Guido el 2026-10-23).
     languages: "Español nativo, inglés A2",
-    degree: "Profesorado en Matemáticas",
+    degree: "Profesor en Matemática",
   },
 
   work: {
@@ -103,10 +103,10 @@ export const es = {
 
   about: {
     kicker: "Sobre mí",
-    title: "Desarrollador fullstack, casi profesor de matemáticas.",
+    title: "Desarrollador fullstack y profesor en matemática.",
     paragraphs: [
       "Soy Guido, de Villa María, Córdoba. Trabajo como desarrollador desde 2023: después del bootcamp de SoyHenry fui desarrollador frontend en NovoGas, tomé proyectos por mi cuenta y desde abril de 2025 desarrollo en Mecantronic.",
-      "En paralelo estoy terminando el Profesorado en Matemáticas, que empecé en 2015 y cierro en diciembre de 2026.",
+      "En paralelo hice el Profesorado en Matemática: lo empecé en 2015 y me recibí en diciembre de 2026.",
       "Los proyectos independientes siguen abiertos todo el año: si tenés algo para construir, escribime.",
     ],
     experienceLabel: "años de experiencia",
@@ -146,8 +146,8 @@ export const es = {
       {
         id: "degree",
         when: "2015 — dic. 2026",
-        title: "Profesorado en Matemáticas",
-        body: "Ingresé en 2015. Egreso previsto en diciembre de 2026.",
+        title: "Profesorado en Matemática",
+        body: "Ingresé en 2015 y me recibí de Profesor en Matemática en diciembre de 2026.",
       },
     ] as {
       id: "company" | "previousCompany" | "freelance" | "bootcamp" | "degree";
