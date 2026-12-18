@@ -20,8 +20,12 @@ export async function PersonJsonLd() {
       addressRegion: site.place.region,
       addressCountry: site.place.countryCode,
     },
-    worksFor: { "@type": "Organization", name: site.career.company.name, url: site.career.company.url },
-    alumniOf: { "@type": "EducationalOrganization", name: site.career.bootcamp.name, url: site.career.bootcamp.url },
+    // Sin `worksFor`: desde octubre de 2026 no tiene empleador, trabaja por su cuenta. Mecantronic pasa a
+    // `alumniOf`, que en schema.org admite cualquier organización, no sólo las educativas.
+    alumniOf: [
+      { "@type": "EducationalOrganization", name: site.career.bootcamp.name, url: site.career.bootcamp.url },
+      { "@type": "Organization", name: site.career.company.name, url: site.career.company.url },
+    ],
     knowsAbout: [...new Set(Object.values(site.stack.groups).flat())],
     sameAs: [channelHref("linkedin"), channelHref("github")],
   };

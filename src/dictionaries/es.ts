@@ -105,7 +105,7 @@ export const es = {
     kicker: "Sobre mí",
     title: "Desarrollador fullstack y profesor en matemática.",
     paragraphs: [
-      "Soy Guido, de Villa María, Córdoba. Trabajo como desarrollador desde 2023: después del bootcamp de SoyHenry fui desarrollador frontend en NovoGas, tomé proyectos por mi cuenta y desde abril de 2025 desarrollo en Mecantronic.",
+      "Soy Guido, de Villa María, Córdoba. Trabajo como desarrollador desde 2023: después del bootcamp de SoyHenry fui desarrollador frontend en NovoGas, tomé proyectos por mi cuenta y de abril de 2025 a octubre de 2026 fui desarrollador full stack en Mecantronic.",
       "En paralelo hice el Profesorado en Matemática: lo empecé en 2015 y me recibí en diciembre de 2026.",
       "Los proyectos independientes siguen abiertos todo el año: si tenés algo para construir, escribime.",
     ],
@@ -121,7 +121,7 @@ export const es = {
     items: [
       {
         id: "company",
-        when: "abr. 2025 — actualidad",
+        when: "abr. 2025 — oct. 2026",
         title: "Mecantronic",
         body: "Desarrollo full stack remoto para clientes como Durrieu Consignatarios, Plan Mi Casa y ESConecta: plataformas web en React y Next.js, APIs en FastAPI y NestJS, bots de Telegram y WhatsApp e integraciones con Keycloak y Moodle.",
       },
