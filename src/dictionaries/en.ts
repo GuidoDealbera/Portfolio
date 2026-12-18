@@ -91,7 +91,7 @@ export const en: Dictionary = {
     kicker: "About",
     title: "Fullstack developer and maths teacher.",
     paragraphs: [
-      "I'm Guido, from Villa María, Córdoba, Argentina. I've worked as a developer since 2023: after the SoyHenry bootcamp I was a frontend developer at NovoGas, took on projects of my own, and since April 2025 I've been developing at Mecantronic.",
+      "I'm Guido, from Villa María, Córdoba, Argentina. I've worked as a developer since 2023: after the SoyHenry bootcamp I was a frontend developer at NovoGas, took on projects of my own, and from April 2025 to October 2026 I was a full stack developer at Mecantronic.",
       "Alongside that I studied for a teaching degree in Mathematics — I started it in 2015 and graduated in December 2026.",
       "Independent projects stay open all year: if you have something to build, write to me.",
     ],
@@ -107,7 +107,7 @@ export const en: Dictionary = {
     items: [
       {
         id: "company",
-        when: "Apr 2025 — present",
+        when: "Apr 2025 — Oct 2026",
         title: "Mecantronic",
         body: "Remote full stack development for clients such as Durrieu Consignatarios, Plan Mi Casa and ESConecta: web platforms in React and Next.js, APIs in FastAPI and NestJS, Telegram and WhatsApp bots, and integrations with Keycloak and Moodle.",
       },

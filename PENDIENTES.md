@@ -84,7 +84,11 @@ Fase de textos (plan, Fase 2), hecha el 2026-10-21:
 - [x] **Te recibiste de Profesor en Matemática** (16/12/2026; cargado el 2026-12-18). Como pediste, el título va con "en", en singular y sin "Universitario", y la carrera es "Profesorado en Matemática":
   - **Sitio:** el dato del hero pasa a "Profesor en Matemática" (en inglés sigue "Mathematics teaching degree"). El título de "Sobre mí" ahora es "Desarrollador fullstack y profesor en matemática." ("Fullstack developer and maths teacher."). El párrafo y el tramo del recorrido dicen que te recibiste en diciembre de 2026. En `site.ts`, `career.degree.expected` pasa a `graduated: "2026-12-16"`, y `updatedAt` de la home queda en 2026-12-18.
   - **CV:** en `datos.mjs`, el título de educación es "Profesor en Matemática", sin "(egreso previsto)", y los perfiles dicen que ya te recibiste. Los seis PDF pasan `verificar` y los dos generales están copiados a `public/`. También se reimprimieron los tres CV con foto: atención al público, full stack y Municipalidad.
-- [ ] **Mecantronic sigue como empleo actual en el sitio.** Te fuiste en 10/2026 y los CV ya lo dicen, pero el recorrido muestra "abr. 2025 — actualidad" y "Sobre mí", "desde abril de 2025 desarrollo en Mecantronic", en los dos idiomas. Hay que definir qué decir y corregirlo
+- [x] **Mecantronic ya no figura como empleo actual** (2026-12-18). Te fuiste en 10/2026, como ya decían los CV. Cambios, en los dos idiomas:
+  - El recorrido dice "abr. 2025 — oct. 2026".
+  - "Sobre mí" dice "de abril de 2025 a octubre de 2026 fui desarrollador full stack en Mecantronic".
+  - El JSON-LD ya no tiene `worksFor`. Mecantronic pasa a `alumniOf`, que en schema.org admite cualquier organización, así se mantiene el enlace a su sitio.
+  - En `site.ts`, `career.company` usa `from`/`to`, como NovoGas.
 
 ## 4. Casos de estudio
 

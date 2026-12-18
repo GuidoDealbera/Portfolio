@@ -38,7 +38,8 @@ export const site = {
 
   // Fechas en formato ISO. Los textos legibles viven en los diccionarios.
   career: {
-    company: { name: "Mecantronic", since: "2025-04", url: "https://mecantronic.com.ar/" },
+    // Guido dejó Mecantronic en octubre de 2026 (confirmado el 2026-11-22): ya no es su empleador actual.
+    company: { name: "Mecantronic", from: "2025-04", to: "2026-10", url: "https://mecantronic.com.ar/" },
     previousCompany: { name: "NovoGas", legalName: "Global Energy Innovations S.A.C.", from: "2023-08", to: "2025-04" },
     freelance: { since: "2023-05-30" },
     bootcamp: {
