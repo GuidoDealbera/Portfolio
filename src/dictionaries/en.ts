@@ -89,10 +89,10 @@ export const en: Dictionary = {
 
   about: {
     kicker: "About",
-    title: "Fullstack developer, nearly a maths teacher.",
+    title: "Fullstack developer and maths teacher.",
     paragraphs: [
       "I'm Guido, from Villa María, Córdoba, Argentina. I've worked as a developer since 2023: after the SoyHenry bootcamp I was a frontend developer at NovoGas, took on projects of my own, and since April 2025 I've been developing at Mecantronic.",
-      "On the side I'm finishing a teaching degree in Mathematics — I started it in 2015 and graduate in December 2026.",
+      "Alongside that I studied for a teaching degree in Mathematics — I started it in 2015 and graduated in December 2026.",
       "Independent projects stay open all year: if you have something to build, write to me.",
     ],
     experienceLabel: "years of experience",
@@ -133,7 +133,7 @@ export const en: Dictionary = {
         id: "degree",
         when: "2015 — Dec 2026",
         title: "Teaching degree in Mathematics",
-        body: "Started in 2015. Graduating in December 2026.",
+        body: "Started in 2015 and graduated in December 2026 as a Mathematics teacher.",
       },
     ],
   },

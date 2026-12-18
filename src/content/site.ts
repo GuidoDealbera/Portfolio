@@ -22,7 +22,7 @@ export const site = {
   url: "https://guidodealbera-dev.vercel.app",
   // Último cambio de la home, como AAAA-MM-DD, para el sitemap: actualizala cuando cambie su contenido.
   // Los casos llevan la suya (`updatedAt` de cada proyecto); la home toma la más reciente de todas.
-  updatedAt: "2026-10-27",
+  updatedAt: "2026-12-18",
   name: "Guido Dealbera",
   fullName: "Guido José Dealbera",
   initials: { first: "G", second: "D" },
@@ -48,7 +48,8 @@ export const site = {
       to: "2023-05-15",
       url: "https://www.soyhenry.com/",
     },
-    degree: { since: "2015", expected: "2026-12" },
+    // Se recibió el 16/12/2026 (confirmado por Guido el 2026-12-18).
+    degree: { since: "2015", graduated: "2026-12-16" },
   },
 
   // Stack agrupado por uso real. Cada tecnología tiene respaldo en algún proyecto del
